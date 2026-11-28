@@ -5,6 +5,7 @@ import { ROUTE_FAVORITES, ROUTE_MESSAGES, ROUTE_REPAIR_RECORDS, ROUTE_STAFF_RECO
 import { LoadingPanel } from '../../core/ui/StatePanel';
 import { StaffRecordParam, repairRecordStatusLabel } from './StaffRepairContract';
 import { RecordListParam } from './RepairRecordsPage';
+import { isNetworkErrorCode } from '../knowledge/KnowledgeFlow';
 
 interface Metric { status: string; value: number | null; }
 interface Summary { totalApprovedCount: Metric; monthApprovedCount: Metric; termApprovedCount: Metric; totalApprovedDurationMinutes: Metric; source: string; }
@@ -25,12 +26,21 @@ export struct WorkbenchSummary {
   @State errorText: string = '';
   @State memberRequired: boolean = false;
   private generation: number = 0;
+  private refreshPending: boolean = false;
 
   aboutToAppear(): void { this.load(); }
-  aboutToDisappear(): void { this.generation += 1; this.loading = false; }
+  aboutToDisappear(): void {
+    this.generation += 1;
+    this.refreshPending = false;
+    this.loading = false;
+  }
   private refresh(): void { this.load(); }
 
   private async load(): Promise<void> {
+    if (this.loading) {
+      this.refreshPending = true;
+      return;
+    }
     const generation = ++this.generation;
     this.loading = true;
     this.dashboard = null;
@@ -40,22 +50,32 @@ export struct WorkbenchSummary {
       const token = await SessionStore.readToken();
       if (token === '') throw new ApiRequestError('UNAUTHENTICATED', '请先登录', 401, '');
       const dashboard = await ApiClient.get<Dashboard>(ApiConfig.getBaseUrl(), '/api/v1/member/dashboard', token);
-      if (generation === this.generation) this.dashboard = dashboard;
+      if (generation === this.generation && !this.refreshPending) this.dashboard = dashboard;
     } catch (error) {
       if (generation !== this.generation) return;
       this.dashboard = null;
-      if (error instanceof ApiRequestError && isSessionExpiredCode(error.code)) { this.onSessionExpired(); return; }
+      if (error instanceof ApiRequestError && isSessionExpiredCode(error.code)) {
+        this.refreshPending = false;
+        this.onSessionExpired();
+        return;
+      }
+      if (this.refreshPending) return;
       if (error instanceof ApiRequestError && error.code === 'MEMBER_REQUIRED') {
         this.memberRequired = true;
         this.errorText = '当前账号没有成员档案，维修摘要不可用';
         return;
       }
       this.errorText = error instanceof ApiRequestError
-        ? (error.code === 'NETWORK_ERROR' || error.code === 'UNEXPECTED_RESPONSE'
-          ? '工作摘要加载失败，请检查连接' : error.message)
+        ? (isNetworkErrorCode(error.code) ? '工作摘要加载失败，请检查连接' : error.message)
         : '工作摘要加载失败';
     } finally {
-      if (generation === this.generation) this.loading = false;
+      if (generation === this.generation) {
+        this.loading = false;
+        if (this.refreshPending) {
+          this.refreshPending = false;
+          await this.load();
+        }
+      }
     }
   }
 
@@ -69,7 +89,7 @@ export struct WorkbenchSummary {
     Column({ space: 6 }) {
       Text(metricText(value)).fontSize(20).fontWeight(FontWeight.Bold).fontColor('#315F71')
         .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
-      Text(label).fontSize(12).fontColor('#69747C').maxLines(2)
+      Text(label).fontSize(12).fontColor('#52616B').maxLines(2)
     }.width('48%').height(76).padding({ left: 13, right: 10, top: 11, bottom: 9 })
       .backgroundColor('#F3F7F9').borderRadius(14).alignItems(HorizontalAlign.Start)
   }
@@ -78,7 +98,7 @@ export struct WorkbenchSummary {
   queueCell(label: string, count: number) {
     Column({ space: 4 }) {
       Text(`${count}`).fontSize(20).fontWeight(FontWeight.Bold).fontColor('#315F71')
-      Text(label).fontSize(12).fontColor('#69747C')
+      Text(label).fontSize(12).fontColor('#52616B')
     }.layoutWeight(1).alignItems(HorizontalAlign.Start)
   }
 
@@ -103,7 +123,7 @@ export struct WorkbenchSummary {
       Row() {
         Column({ space: 3 }) {
           Text('我的维修工作').fontSize(19).fontWeight(FontWeight.Bold).fontColor('#151B1F')
-          Text('备案与维修贡献').fontSize(12).fontColor('#79848B')
+          Text('备案与维修贡献').fontSize(12).fontColor('#5F6A72')
         }.layoutWeight(1).alignItems(HorizontalAlign.Start)
         Button(this.loading ? '更新中…' : '刷新').fontSize(12).height(34)
           .fontColor('#286DA6').backgroundColor('#EEF5FA').enabled(!this.loading)
@@ -168,7 +188,7 @@ export struct WorkbenchSummary {
           if (this.dashboard.degraded.includes('recentActivity')) {
             Text('近期备案暂时不可用').fontSize(12).fontColor('#C34141')
           } else if (this.dashboard.recentActivity.length === 0) {
-            Text('暂无本人备案').fontSize(13).fontColor('#79848B')
+            Text('暂无本人备案').fontSize(13).fontColor('#5F6A72')
           } else {
             ForEach(this.dashboard.recentActivity, (record: Recent) => {
               this.recentCard(record);
