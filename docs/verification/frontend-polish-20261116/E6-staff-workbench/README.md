@@ -23,16 +23,16 @@
 
 ## 审查补改验证
 
-在 Pura 90 模拟器（1320 × 2856）以课设员工账号 `100002` 进入「工作台 → 我的维修工作」。前后使用同一个本机课设 API 与独立实验库，实际摘要为草稿 0、审核中 0、已退回 0。补改前源码为 `dedce7b`（原 PR head 已合入主干），补改后源码为 `3c5ca58`，包含 `main 6d10d5c`。
+在 Pura 90 模拟器（1320 × 2856）以课设员工账号 `100002` 进入「工作台 → 我的维修工作」。前后使用同一个本机课设 API 与独立实验库，实际摘要为草稿 0、审核中 0、已退回 0。补改前源码为 `dedce7b`（原 PR head 已同步 `main 6d10d5c`），刷新态补改版为 `3c5ca58`。最新构建源码为 `554ebdc`，包含 `main 95a23e5`。
 
 | 状态 | 补改前 | 补改后 |
 | --- | --- | --- |
-| 摘要已加载 | [原文字色](review-before.jpeg) | [增强文字对比度](review-after.jpeg) |
+| 摘要已加载 | [原文字色](review-before.jpeg) | [增强文字对比度，最新集成包](review-after.jpeg) |
 | 点击刷新，请求进行中 | [清空后的加载态](review-loading-before.jpeg) | [清空后的加载态](review-loading-after.jpeg) |
 
 副标题及空态在白底上的对比度为 5.54:1，指标和队列标签在浅色卡片上为 5.94:1。刷新请求延迟时连续两次打开本人备案并返回，释放响应前只有一个摘要请求。释放后只补拉一次，页面恢复真实摘要。断开摘要请求后出现“工作摘要加载失败，请检查连接”，恢复连接并点击“重试”后摘要恢复。9 项相关回归通过，覆盖合并刷新和组件销毁后的迟到响应。
 
-使用 DevEco SDK 6.1.1（API 24）、Hvigor 6.24.3 先执行 `clean`，再执行 `assembleHap --mode module -p product=default -p buildMode=debug --no-daemon`。源码、完整命令、构建输出和 HAP SHA-256 见[构建日志](build.log)。通过 `hdc install -r` 安装这份 unsigned HAP 并启动 EntryAbility，设备序列号和同一 SHA-256 见[模拟器记录](emulator.log)。
+使用 DevEco SDK 6.1.1（API 24）、Hvigor 6.24.3 先执行 `clean`，再执行 `assembleHap --mode module -p product=default -p buildMode=debug --no-daemon`。源码、实际命令、构建输出和 HAP SHA-256 见[刷新态验证构建](build.log)与[最新主干集成构建](build-integrated.log)。两份 unsigned HAP 均通过 `hdc install -r` 安装并启动 EntryAbility。最新包打开本人维修备案，可见“新建备案”，返回后恢复真实摘要。设备序列号与两份产物的 SHA-256 见[模拟器记录](emulator.log)。
 
 ## 首轮验证
 
