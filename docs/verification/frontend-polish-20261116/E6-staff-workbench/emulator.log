@@ -1,0 +1,40 @@
+主机时间 2026-11-28 16:31:28 +08:00
+HAP SHA256 56FFB85D270C6C708CEEB6515E61C596DABB1E785BB3079B557FCAA03E54598A
+设备 127.0.0.1:5555，Pura 90 1320 x 2856
+命令：hdc -t 127.0.0.1:5555 install -r app/entry/build/default/outputs/default/entry-default-unsigned.hap
+[Info]App install path:E:\PWVolcano\zafu-pchospital-staff-workbench\app/entry/build/default/outputs/default/entry-default-unsigned.hap msg:install bundle successfully.
+AppMod finish
+命令：hdc -t 127.0.0.1:5555 shell aa start -a EntryAbility -b cn.zafu.pchospital.course
+start ability successfully.
+更新中… [927,1690][1208,1809]
+正在读取工作摘要… [439,2120][881,2177]
+截图采集使第一次操作跨过客户端 8 秒读取超时，随后启动待刷新请求。以下另有在超时前释放响应的验证。
+2026-11-28T16:32:23.891 dashboard begin
+2026-11-28T16:32:31.932 dashboard begin
+短延迟回归：手动刷新期间两次打开本人备案并返回，释放前只有一个请求，随后补拉一次。
+2026-11-28T16:33:13.981 dashboard begin
+2026-11-28T16:33:17.738 dashboard end HTTP 200
+2026-11-28T16:33:17.824 dashboard begin
+2026-11-28T16:33:18.522 dashboard end HTTP 200
+工作摘要加载失败，请检查连接 [154,1938][907,2001]
+重试 [942,1910][1166,2029]
+刷新 [1011,1690][1208,1809]
+我的备案状态 [112,1868][407,1925]
+重试恢复真实摘要（草稿 0、审核中 0、已退回 0）。
+
+最新主干集成验证
+主机时间 2026-11-30 00:26:56 +08:00
+源码 554ebdcbcdffc30f0ef0ab955a43ca047dea5bb2
+HAP SHA256 46A5F38CFF853D8FDEE4E1DDFDBB40F8A86DDB651807B284C5198D84AD08DAF2
+设备 127.0.0.1:5555，Pura 90 1320 x 2856
+命令：hdc -t 127.0.0.1:5555 install -r app/entry/build/default/outputs/default/entry-default-unsigned.hap
+[Info]App install path:E:\PWVolcano\zafu-pchospital-staff-workbench\app/entry/build/default/outputs/default/entry-default-unsigned.hap msg:install bundle successfully.
+AppMod finish
+命令：hdc -t 127.0.0.1:5555 shell aa start -a EntryAbility -b cn.zafu.pchospital.course
+start ability successfully.
+本人维修备案 [896,1077][1191,1134]
+备案与维修贡献 [112,1770][407,1819]
+我的备案状态 [112,1868][407,1925]
+本人维修备案 [56,388][1264,470]
+新建备案 [420,589][756,729]
+从本人维修备案返回后，真实工作摘要恢复。
