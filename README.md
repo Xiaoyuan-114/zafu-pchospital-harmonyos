@@ -91,13 +91,14 @@ DevEco Studio 打开 `app/`，安装工程所需 SDK/依赖，选择模拟器或
 
 ```powershell
 cd app
-$env:DEVECO_SDK_HOME = 'D:/DevEco Studio/sdk'
-$env:Path = 'D:/DevEco Studio/tools/node;' + $env:Path
-& 'D:/DevEco Studio/tools/ohpm/bin/ohpm.bat' install
-& 'D:/DevEco Studio/tools/hvigor/bin/hvigorw.bat' --mode module -p product=default assembleHap
+$devEco = 'D:/DevEco Studio'
+$env:DEVECO_SDK_HOME = "$devEco/sdk"
+$env:Path = "$devEco/tools/node;$env:Path"
+& "$devEco/tools/node/node.exe" "$devEco/tools/ohpm/bin/pm-cli.js" install
+& "$devEco/tools/hvigor/bin/hvigorw.bat" --mode module -p product=default assembleHap
 ```
 
-本机 DevEco 路径仅为示例，按成员安装位置调整。模拟器可用 `hdc list targets` 检查连接；安装和真实操作结果与单纯构建通过分开记录。
+将 `$devEco` 改为本机安装路径。用 DevEco 自带的 Node.js 直接运行 OHPM 入口可避开 `ohpm.bat` 在部分 Windows 环境中的递归调用错误。连接模拟器及安装 HAP 的命令见[构建与安装记录](docs/verification/frontend-polish-profile/README.md#构建与安装)。
 
 ### 修改后端时
 

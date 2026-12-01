@@ -263,7 +263,12 @@ export struct ProfilePage {
           this.statCell('处理中', this.pendingCount, $r('app.media.ref_activity'))
           this.statCell('已完结', this.completedCount, $r('app.media.ref_shield'))
         }.width('100%')
-        Text('最近一页本人报修单（最多 20 条）').fontSize(10).fontColor('#8E969C')
+        Row({ space: 8 }) {
+          Text('最近一页本人报修单（最多 20 条）').fontSize(10).fontColor('#8E969C').layoutWeight(1)
+          Button('刷新').fontSize(12).height(32).fontColor('#1676E5').backgroundColor('#F3F6FA')
+            .accessibilityText('刷新报修统计')
+            .onClick(() => { this.loadStats(); })
+        }.width('100%')
       }
     }.width('100%').padding(14).backgroundColor(Color.White).borderRadius(20)
   }
