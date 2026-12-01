@@ -98,7 +98,10 @@ $env:Path = "$devEco/tools/node;$env:Path"
 & "$devEco/tools/hvigor/bin/hvigorw.bat" --mode module -p product=default assembleHap
 ```
 
-将 `$devEco` 改为本机安装路径。用 DevEco 自带的 Node.js 直接运行 OHPM 入口可避开 `ohpm.bat` 在部分 Windows 环境中的递归调用错误。连接模拟器及安装 HAP 的命令见[构建与安装记录](docs/verification/frontend-polish-profile/README.md#构建与安装)。
+将 `$devEco` 改为本机安装路径。
+用 DevEco 自带的 Node.js 直接运行 OHPM 入口可避开 `ohpm.bat` 在部分 Windows 环境中的递归调用错误。
+连接模拟器及安装 HAP 的命令见
+[构建与安装记录](docs/verification/frontend-polish-profile/README.md#构建与安装)。
 
 ### 修改后端时
 

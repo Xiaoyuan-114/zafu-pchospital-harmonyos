@@ -27,7 +27,9 @@
 
 ## 构建与安装
 
-评审回归使用 DevEco Studio 6.1.1.290、HarmonyOS SDK 6.1.1.125（API 24）和 Emulator 6.1.1.300。Pura 90 虚拟设备为 1320 × 2856，镜像版本为 `6.1.0.126(SP1DEVC00E120R4P11)`，运行 API 24。
+评审回归使用 DevEco Studio 6.1.1.290、
+HarmonyOS SDK 6.1.1.125（API 24）和 Emulator 6.1.1.300。
+Pura 90 虚拟设备为 1320 × 2856，镜像版本为 `6.1.0.126(SP1DEVC00E120R4P11)`，运行 API 24。
 
 启动模拟器后，在 `app/` 中执行以下 PowerShell 命令。`$devEco` 指向本机 DevEco Studio 安装目录。
 
@@ -45,7 +47,10 @@ $hdc = "$devEco/sdk/default/openharmony/toolchains/hdc.exe"
 
 ## 报修统计回归
 
-修改前使用评审提交 `1b4e5bc`。修改后使用同步 `main`（`afbc865`）并加入本次修复后构建的 HAP。两次验证均使用同一台 Pura 90 模拟器和本机课设测试客户账号。由本机代理给 `GET /api/v1/repair-orders` 返回空列表、一条合成待受理报修或 HTTP 503。
+修改前使用评审提交 `1b4e5bc`。
+修改后使用同步 `main`（`afbc865`）并加入本次修复后构建的 HAP。
+两次验证均使用同一台 Pura 90 模拟器和本机课设测试客户账号。
+由本机代理给 `GET /api/v1/repair-orders` 返回空列表、一条合成待受理报修或 HTTP 503。
 
 | 场景 | 修改前 | 修改后 |
 | --- | --- | --- |
