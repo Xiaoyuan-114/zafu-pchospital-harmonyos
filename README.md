@@ -1,96 +1,116 @@
-# 鸿蒙电脑医院
+<p align="center">
+  <img src="app/entry/src/main/resources/base/media/startIcon.png" width="144" height="144" alt="鸿蒙电脑医院应用图标" />
+</p>
 
-四人 HarmonyOS 原生课程项目，以“我的华为”为参考，围绕校园电脑服务建设 **服务、选购、活动与论坛** 的小型平台。前后端同仓：ArkTS / ArkUI App，Next.js API，独立课设 MySQL；不使用 Docker。
+<h1 align="center">鸿蒙电脑医院 · 校园电脑服务平台</h1>
 
-## 当前目标与工作状态
+<p align="center">把电脑报修、设备管理、二手选购与校园交流装进一个 HarmonyOS 应用</p>
 
-**2026-11-25 当前目标：以团队立项 PPT 和“我的华为”参考页面为依据，提高功能与视觉还原度，贯通本地汇报流程。** 已有维修、知识、账号、活动、选购和论坛；继续打磨商城，并补齐设备权益、检测、关注、圈子与积分。新增功能的具体规则在对应 Issue 与维护者讨论后确定。
+<p align="center"><strong>简体中文</strong></p>
 
-团队采用本机后端和独立课设数据库进行开发与演示。旧开发方案、旧页面映射及 Web 迁移任务书保留历史；最新范围和任务以本 README 为准，既有需求背景见 [当前目标](docs/current-goals.md)。
+<p align="center">
+  <img src="https://img.shields.io/badge/HarmonyOS-6.1.1%20%2F%20API%2024-0A59F7" alt="HarmonyOS 6.1.1 / API 24" />
+  <img src="https://img.shields.io/badge/UI-ArkTS%20%2F%20ArkUI-007DFF" alt="ArkTS / ArkUI" />
+  <img src="https://img.shields.io/badge/Backend-Next.js%20%2B%20MySQL-222222" alt="Next.js 与 MySQL 后端" />
+</p>
 
-### 页面映射与参考图
+<p align="center">
+  <a href="#主要功能">主要功能</a> ·
+  <a href="#界面预览">界面预览</a> ·
+  <a href="#第一次使用">第一次使用</a> ·
+  <a href="#常见问题">常见问题</a> ·
+  <a href="#文档导航">文档导航</a>
+</p>
 
-客户：**首页｜活动｜服务｜选购｜我的**。工作人员：**首页｜活动｜工作台｜选购｜我的**。
+鸿蒙电脑医院是一个四人合作的 HarmonyOS 原生课程项目，以“我的华为”为界面参考，围绕校园电脑服务串起报修、维修处理、知识查询、设备权益、选购和社区交流。客户可以提交报修、查看进度、购买二手商品和维修耗材；工作人员通过工作台处理报修、填写维修备案和管理活动现场。
 
-| 页面 | 参考图片 | 当前目标 |
-| --- | --- | --- |
-| **首页** | [首页](docs/reference/my-huawei/home-navigation.jpg) | 大标题、搜索、主视觉、快捷服务与液态玻璃底栏，聚合真实服务/活动/选购入口 |
-| **活动** | [花粉](docs/reference/my-huawei/community-huafen-feed.jpg)、[信息流](docs/reference/my-huawei/community-circle-detail-feed.jpg)、[帖子详情](docs/reference/my-huawei/community-event-post-detail.jpg) | 组织活动与论坛，已有报名和用户发帖/评论；关注、圈子、积分和打卡待讨论实现 |
-| **服务／工作台** | [服务](docs/reference/my-huawei/service-my-products-repair-entry.jpg)、[检测与帮助](docs/reference/my-huawei/service-diagnostics-help.jpg) | **知识库迁入服务**，保留 AI 问诊、指南/案例/搜索、报修与进度；工作人员保留处理、备案、审核与现场能力 |
-| **选购** | [选购](docs/reference/my-huawei/shopping-category-navigation.jpg)、[订单筛选与空态](docs/reference/my-huawei/shopping-orders-empty-state.jpg) | **恢复选购语义**，提供二手商品、硅脂等维修耗材、真实下单和买卖双方订单管理 |
-| **我的** | [我的](docs/reference/my-huawei/my-account-service-record-entry.jpg)、[账号资料](docs/reference/my-huawei/account-profile-sheet.jpg) | 原资料/报修/报名/收藏/消息，加购物订单、本人商品、卖家订单和我的帖子入口 |
+客户端使用 ArkTS / ArkUI，后端使用 Next.js、Prisma 和 MySQL，前后端放在同一仓库。开发与课程演示使用本机后端和独立课设数据库。
 
-五栏导航、知识迁入服务以及选购/论坛基础功能已合入。全部 16 张参考图见 [图片索引](docs/reference/my-huawei/README.md)。商品详情等缺失参考图的页面应补采截图或记录设计依据。
+代码仓库：[GitHub](https://github.com/Xiaoyuan-114/zafu-pchospital-harmonyos) · [Gitee](https://gitee.com/Xiaoyuan-114/zafu-pchospital-harmonyos)
 
-### 已确认规则
+## 主要功能
 
-- **交易**：线下付款取货，App 内完成商品、下单、库存、取消、交付完成与订单查询，不接线上支付和配送，不伪造支付成功。
-- **二手发布**：登录用户可发布；卖家编辑/下架本人商品、处理本人订单；管理员可下架商品。游客可浏览，写操作及本人记录按需登录。
-- **活动＋论坛**：社团发布活动；登录用户可发帖/评论，作者可删除本人内容，管理员可管理。关注、圈子、积分和打卡已列为后续目标，规则待讨论；私信和推荐算法不在当前任务范围。
-- **服务与权限**：知识迁入服务但不删除已有指南、搜索、引用和问答；公开/内部知识及成员/管理员边界保持。购物订单、客户报修单和工作人员维修备案分别建模。
-- **规划默认值**：首版单商品直接下单；二手库存1、耗材支持数量并由授权工作人员维护；待取货→完成/取消。具体角色表、取消/库存规则和可调整项见 [当前目标](docs/current-goals.md#选购二手商品与维修耗材)，开工在 Issue 记录，不额外加审批流程。
-
-## 当前模块任务
-
-当前任务不预分配新负责人、不设固定排期。一个任务可分几个 PR 交付，状态在同一 Issue 内更新。
-
-| 顺序 | Issue | 任务书与依赖 |
-| --- | --- | --- |
-| 01 | [#101 商城页面还原与交互打磨](https://github.com/Xiaoyuan-114/zafu-pchospital-harmonyos/issues/101) | 包括购物订单页、选购、商品详情与买卖流程 |
-| 02 | [#102 设备、权益查询与检测流程](https://github.com/Xiaoyuan-114/zafu-pchospital-harmonyos/issues/102) | 已实现：设备独立绑定、权益由门店登记（客户只读）、症状问答式检测。见 [设备与权益接口](backend/docs/devices-benefits-api.md)、[验证记录](docs/verification/issue-102.md) |
-| 03 | [#103 关注、圈子、积分与打卡](https://github.com/Xiaoyuan-114/zafu-pchospital-harmonyos/issues/103) | 在现有社区与活动基础上补齐，具体规则待讨论 |
-| 04 | [#42 统一还原打磨、联调与课程演示](https://github.com/Xiaoyuan-114/zafu-pchospital-harmonyos/issues/42) | [原任务书](docs/tasks/current-goals/04-polish-demo.md)；汇总跨模块验收及汇报材料 |
-
-#83 导航、#84 选购基础、#85 论坛基础已关闭；本轮继续按上表打磨与补齐，#42 汇总最终演示。
-
-## 当前实际进度
-
-2026-11-28：#103 的后端 PR #109 和原生页面 PR #110 已合入；本轮补齐并发幂等、圈子批量列表、活动积分索引和响应契约。规则与返回字段见 [社区 API](backend/docs/community-forum-api.md)，审查补改与数据库验证见 [PR #109 验证](docs/verification/pr-109/README.md)。
-
-2026-11-25 对照 `main 65b3ea3` 与团队立项 PPT；下表区分现有功能和后续目标。
-
-| 范围 | 当前情况 |
+| 功能 | 能做什么 |
 | --- | --- |
-| 原生底座与账号 | 已有游客先浏览、按需登录/注册、会话与双角色入口，保留现有改密/权限规则 |
-| 维修服务与知识 | 已有报修、进度、工作人员处理、备案审核、指南/案例阅读与搜索、AI 问答；知识已迁入服务。**#102 补齐**：设备独立绑定、保修权益（门店登记）、症状问答式检测，报修单可关联设备 |
-| 个人功能 | 已有资料、收藏、消息、购物/卖家订单、本人商品和帖子入口；客户维修记录仍显示未接入 |
-| 活动与论坛 | 已有活动报名、本人状态、现场管理、图文发帖和评论；关注、圈子、积分与打卡见 #103 |
-| 选购交易 | 已有商品发布、浏览、线下下单和买卖双方订单；商城页面继续按 #101 打磨 |
-| 汇报验证 | 2026-11-25 本机 API 跑通购物、论坛、活动签到和报修状态流转；模拟器实际下单、评论、保存资料并读取各链路结果。统一参考对照与全程 App 录屏见 #42 |
+| 电脑报修 | 填写设备、故障描述与联系方式，提交报修后查看本人报修单和进度时间线。工作人员可受理、推进、完成或取消报修。 |
+| 维修工作台 | 查看待处理队列，填写维修备案、上传照片并提交审核；管理员按权限审核备案，工作人员处理活动现场的签到与接待。 |
+| 知识与 AI 问诊 | 浏览维修指南和典型案例，按关键词搜索；配置模型后可进行带来源引用的问答，打开引用查看依据。已审核备案标记为典型后，可自动整理并回流案例库。 |
+| 我的设备与权益 | 绑定和编辑自己的电脑，查看关联报修及保修、延保等服务权益。权益由工作人员登记，客户查看权益内容与有效状态。 |
+| 检测与帮助 | 按故障分类回答症状问题，获取排查结果，并将相关设备带入报修流程。 |
+| 二手与耗材选购 | 浏览商品、查看图片和库存、发布二手商品、下单及管理买卖双方订单。交易采用线下付款取货，App 记录库存、取消和交付完成状态。 |
+| 活动与论坛 | 浏览维修活动并报名，发布图文帖子、发表评论、关注作者和加入圈子；关注频道汇总关注作者与已加入圈子的内容。 |
+| 打卡与积分 | 每日打卡、查看连续打卡状态和积分流水；维修活动的现场签到与每日打卡分别记录。 |
+| 我的与账号 | 游客先浏览，报修、交易和社区写操作按需登录；提供客户注册、工作人员邀请码注册、个人资料、收藏、消息、报名与订单入口。 |
 
-已有证据：[三个页面还原](docs/verification/three-reference-pages-20261014.md)、[阅读详情 #75](docs/verification/issue-75.md)、[知识目录/搜索 #76](docs/verification/issue-76.md)、[活动详情/本人状态 #77](docs/verification/issue-77.md)、[活动闭环收尾](docs/verification/issue-62-completion.md)、[个人资料/备案修复](docs/verification/issue-61-review-fixes.md)。无需因方向调整重跑这些模块的全部旧测试。
+<a id="页面映射与参考图"></a>
 
-## 克隆与目录
+客户底栏为 **首页｜活动｜服务｜选购｜我的**；工作人员底栏为 **首页｜活动｜工作台｜选购｜我的**，业务操作按账号权限显示。
+
+## 界面预览
+
+以下图片来自仓库归档的模拟器操作记录，点击可查看原图。
+
+<table>
+  <tr>
+    <th>首页</th>
+    <th>服务与设备</th>
+    <th>商品选购</th>
+    <th>我的</th>
+  </tr>
+  <tr>
+    <td><a href="docs/verification/issue-85-app/home-customer.jpeg"><img src="docs/verification/issue-85-app/home-customer.jpeg" width="180" alt="客户首页与快捷服务" /></a></td>
+    <td><a href="docs/verification/issue-102/01-service-page.jpeg"><img src="docs/verification/issue-102/01-service-page.jpeg" width="180" alt="服务页与设备权益入口" /></a></td>
+    <td><a href="docs/verification/issue-85-app/shopping-list.jpeg"><img src="docs/verification/issue-85-app/shopping-list.jpeg" width="180" alt="选购商品列表" /></a></td>
+    <td><a href="docs/verification/frontend-polish-profile/customer.jpeg"><img src="docs/verification/frontend-polish-profile/customer.jpeg" width="180" alt="客户账号卡与个人服务" /></a></td>
+  </tr>
+</table>
+
+社区页面与操作记录见 [关注、圈子和积分](docs/verification/issue-103.md)，界面参考见 [“我的华为”参考图索引](docs/reference/my-huawei/README.md)。
+
+## 运行环境
+
+| 项目 | 要求 |
+| --- | --- |
+| 客户端 | DevEco Studio，HarmonyOS 6.1.1 / API 24 SDK，HarmonyOS 模拟器或已配置签名的设备 |
+| 后端 | Node.js 24、Corepack、本机 MySQL |
+| 数据库 | 独立的课设开发库与测试库，由后端通过 Prisma 访问 |
+| AI 问诊 | 按需配置模型服务及知识索引，见 [知识问答配置](backend/docs/knowledge-ai.md) |
+
+项目从源码构建运行，DevEco Studio 打开 `app/`。工程放在英文路径下，避免 Hvigor 的中文父目录限制。
+
+## 第一次使用
+
+### 1. 获取源码
 
 ```powershell
 git clone https://github.com/Xiaoyuan-114/zafu-pchospital-harmonyos.git E:/codes/pchospital-harmonyos
 cd E:/codes/pchospital-harmonyos
 ```
 
-使用英文路径，避免 Hvigor 的中文父目录限制。DevEco 打开 `app/`，后端命令在 `backend/` 执行。
+也可以从 [Gitee](https://gitee.com/Xiaoyuan-114/zafu-pchospital-harmonyos) 克隆同一项目。
 
-```text
-app/                         HarmonyOS 原生工程：core 公共层、features 业务
-backend/                     Next.js API、Prisma/MySQL、迁移及必要测试
-docs/current-goals.md         当前需求分析、页面映射、范围及验收
-docs/tasks/current-goals/     已完成基础模块和历史任务书
-docs/reference/my-huawei/     16 张参考截图与索引
-docs/verification/            实际验证与截图，按当次版本/设备阅读
-AGENTS.md                    编码与协作规则
-```
+### 2. 启动本机后端
 
-## 运行与开发
-
-### 仅开发 App
-
-DevEco Studio 打开 `app/`，安装工程所需 SDK/依赖，选择模拟器或连接设备后运行 `entry`。当前工程使用 **HarmonyOS 6.1.1 / API 24**；实体设备需配置本机签名。
-
-项目使用**本机后端和独立课设数据库**。App 默认使用 `http://10.0.2.2:13080`，供模拟器访问电脑本机后端；旧共享地址自动迁移至该默认值，其他自定义地址保留。实体手机请在登录页「连接设置」填写电脑局域网 IP 和端口，并让手机与电脑处于同一网络。
-
-原测试账号：客户 `100001/customer123`、工作人员 `100002/staff123`、管理员 `100003/admin123`；各环境需实际准备账号。交易/论坛开发尽量使用独立课设账号，避免多人操作同一笔数据。
+先启动本机 MySQL，然后在 `backend/` 执行：
 
 ```powershell
-cd app
+cd backend
+corepack pnpm install --frozen-lockfile
+corepack pnpm setup:local
+corepack pnpm accounts:prepare
+corepack pnpm knowledge:index
+corepack pnpm dev --port 13080
+```
+
+`setup:local` 交互配置独立课设数据库并生成 `backend/.env`；已有 `.env` 时保留连接与密钥，应用迁移和基础数据。`accounts:prepare` 准备本地演示账号，`knowledge:index` 生成知识索引；未配置向量服务时使用关键词检索。
+
+打开 `http://localhost:13080/api/v1/health`，成功响应应包含 `success: true` 和 `database: reachable`。完整配置见 [后端快速开始](backend/README.md) 和 [本地开发说明](backend/docs/local-development.md)。
+
+### 3. 构建并运行 App
+
+用 DevEco Studio 打开 `app/`，安装工程依赖，选择模拟器并运行 `entry`。命令行构建可在 `app/` 下执行：
+
+```powershell
 $devEco = 'D:/DevEco Studio'
 $env:DEVECO_SDK_HOME = "$devEco/sdk"
 $env:Path = "$devEco/tools/node;$env:Path"
@@ -98,41 +118,88 @@ $env:Path = "$devEco/tools/node;$env:Path"
 & "$devEco/tools/hvigor/bin/hvigorw.bat" --mode module -p product=default assembleHap
 ```
 
-将 `$devEco` 改为本机安装路径。
-用 DevEco 自带的 Node.js 直接运行 OHPM 入口可避开 `ohpm.bat` 在部分 Windows 环境中的递归调用错误。
-连接模拟器及安装 HAP 的命令见
-[构建与安装记录](docs/verification/frontend-polish-profile/README.md#构建与安装)。
+将 `$devEco` 改为本机安装路径。HAP 产物、模拟器连接与安装命令见 [构建与安装记录](docs/verification/frontend-polish-profile/README.md#构建与安装)。
 
-### 修改后端时
+### 4. 连接服务并登录
 
-要求 Node.js 24、Corepack、本机 MySQL。先按 [后端 README](backend/README.md) 和 [本地开发](backend/docs/local-development.md)配置独立开发/测试库，保留已有 `.env` 与课设数据。
+App 默认 API 为 `http://10.0.2.2:13080`，供模拟器访问电脑本机后端。在登录页「连接设置」可修改地址；实体手机填写电脑局域网 IP 和端口，例如 `http://192.168.1.20:13080`，并与电脑连接同一网络。
 
-```powershell
-cd backend
-corepack pnpm install --frozen-lockfile
-corepack pnpm setup:local
-corepack pnpm accounts:prepare
-corepack pnpm knowledge:index  # 本地生成知识索引；无向量配置时使用关键词
-corepack pnpm dev --port 13080
+本地账号由 `accounts:prepare` 准备：
+
+| 身份 | 账号 | 密码 |
+| --- | --- | --- |
+| 客户 | `100001` | `customer123` |
+| 工作人员 | `100002` | `staff123` |
+| 管理员 | `100003` | `admin123` |
+
+也可以先以游客身份浏览，再从「我的」注册客户账号。工作人员注册使用邀请码。
+
+### 5. 体验常用流程
+
+- **报修**：从「服务」进入报修，填写并提交，在「我的报修」查看进度；工作人员从工作台受理和处理。
+- **设备**：进入设备与权益，绑定电脑、查看权益，再选择关联设备提交报修。
+- **选购**：浏览商品并下单，从购物订单查看状态；卖家在卖家订单中确认交付完成。
+- **社区**：进入活动页浏览帖子、关注作者、加入圈子，或从每日打卡入口查看打卡和积分。
+
+## 数据与服务
+
+- 报修、设备、订单、帖子、活动和积分等业务数据保存在所连接后端的课设数据库中，App 通过 API 读写。
+- 数据库连接、模型密钥和上传文件由后端管理，配置放在 `backend/.env`；客户端只保存连接设置和登录会话等本机状态。
+- 知识问答与典型案例整理在后端调用所配置的模型服务，配置项与请求流程见 [知识问答说明](backend/docs/knowledge-ai.md) 和 [典型案例说明](backend/docs/knowledge-cases-api.md)。
+
+## 常见问题
+
+**App 提示后端不可达。** 先确认 MySQL 与后端已启动，再检查健康接口和 App 的服务器地址。模拟器使用 `10.0.2.2` 访问电脑；手机使用电脑局域网 IP，并允许应用端口通过本机防火墙。
+
+**登录提示账号不存在。** 在当前连接的后端执行 `corepack pnpm accounts:prepare`，或注册客户账号。不同课设数据库分别保存账号和业务数据。
+
+**AI 问诊提示未配置模型，或搜索没有结果。** 按 [知识问答配置](backend/docs/knowledge-ai.md) 设置模型服务，并运行 `corepack pnpm knowledge:index` 生成索引。
+
+**为什么设备没有保修权益？** 设备绑定用于记录自己的电脑，保修权益由工作人员另行登记；客户在设备详情中查看已登记内容。
+
+**下单后在哪里付款？** 当前采用线下付款取货，与卖家完成交付后由卖家更新订单。App 内没有线上支付和配送入口。
+
+**从“我的”进入客户维修记录时显示未接入。** 当前客户报修通过「我的报修」查询；工作人员维修备案保留在工作台中。
+
+**构建提示 `Invalid project path`，或 OHPM 在 Windows 上反复调用。** 将工程移至英文路径；安装依赖时使用上面的 DevEco Node.js 与 `pm-cli.js` 命令。
+
+## 参与贡献
+
+从 [已有 Issues](https://github.com/Xiaoyuan-114/zafu-pchospital-harmonyos/issues) 选择范围明确的任务，由团队自行认领；一个模块可以分多个 PR 交付。
+
+### 当前模块任务
+
+| 当前任务 | 进度与入口 |
+| --- | --- |
+| [#101 商城页面还原与交互打磨](https://github.com/Xiaoyuan-114/zafu-pchospital-harmonyos/issues/101) | 基础交易已合入，页面与交互打磨见 [PR #107](https://github.com/Xiaoyuan-114/zafu-pchospital-harmonyos/pull/107) |
+| [#102 设备、权益与检测](https://github.com/Xiaoyuan-114/zafu-pchospital-harmonyos/issues/102) | 已关闭，接口与页面记录见 [验证说明](docs/verification/issue-102.md) |
+| [#103 关注、圈子、积分与打卡](https://github.com/Xiaoyuan-114/zafu-pchospital-harmonyos/issues/103) | API 和原生页面已合入，继续按 Issue 收尾；见 [页面记录](docs/verification/issue-103.md) 与 [后端补改](docs/verification/pr-109/README.md) |
+| [#42 统一还原、联调与课程演示](https://github.com/Xiaoyuan-114/zafu-pchospital-harmonyos/issues/42) | 汇总页面对照、跨模块操作和课程汇报，见 [任务书](docs/tasks/current-goals/04-polish-demo.md) |
+
+修改通过功能分支和 PR，以普通 Merge 合入 `main`。按变更检查相关链接、构建或业务链路，合入前通过 `backend-check`；具体协作约定见 [AGENTS.md](AGENTS.md)。反馈问题时附上复现步骤、预期结果、实际表现，以及相关截图或日志。
+
+## 文档导航
+
+| 想了解什么 | 从这里开始 |
+| --- | --- |
+| 课程目标与立项材料 | [立项参考 PPT](docs/参考PPT.pptx)、[需求与历史方案](docs/current-goals.md) |
+| 页面映射与视觉参考 | [“我的华为”参考图](docs/reference/my-huawei/README.md) |
+| 后端启动、数据库与账号 | [后端 README](backend/README.md)、[本地开发](backend/docs/local-development.md) |
+| 登录、会话与维修流程 | [原生鉴权](backend/docs/native-client-api.md)、[维修接口](backend/docs/native-repairs-api.md) |
+| 商品交易与社区 | [选购流程](docs/verification/issue-84.md)、[论坛接口](backend/docs/forum-api.md)、[关注、圈子与积分](backend/docs/community-forum-api.md) |
+| 设备权益与活动现场 | [设备与检测](backend/docs/devices-benefits-api.md)、[活动接口](backend/docs/native-activities-api.md) |
+| 知识查询与模型配置 | [知识浏览](backend/docs/knowledge-browse-api.md)、[知识问答](backend/docs/knowledge-ai.md)、[典型案例](backend/docs/knowledge-cases-api.md) |
+| 操作截图与验证记录 | [验证记录目录](docs/verification/) |
+| 编码、检查与 PR 约定 | [AGENTS.md](AGENTS.md) |
+
+## 仓库结构
+
+```text
+app/                         HarmonyOS 原生 App，DevEco Studio 打开此目录
+  entry/src/main/ets/core/    会话、网络、导航与公共 UI
+  entry/src/main/ets/features/  报修、知识、设备、选购、社区等业务页面
+backend/                     Next.js API、Prisma/MySQL、迁移与测试
+  docs/                      接口契约与后端开发说明
+docs/                        课程材料、功能方案、界面参考与操作记录
+AGENTS.md                    团队协作与工程约定
 ```
-
-健康接口 `http://localhost:13080/api/v1/health`；App 登录页“连接设置”可切换 API。模拟器访问本机通常使用 `http://10.0.2.2:13080`，手机使用电脑局域网 IP；设备上的 localhost 指向设备自身。
-
-App 只访问 API，原生通道使用 `X-Client-Type: native` 和 Bearer，会话/权限由服务端认定。数据库密码和模型 Key 只放后端；不接原 Web 生产库、不迁移其数据。
-
-### 必要检查与提交
-
-只检查本次改动及受影响链路：文档检查链接/范围；ArkTS 构建 HAP并实际模拟器操作；新增交易/论坛接口检查真实返回、相关权限与必要状态/库存回归。无关全仓审计、全库测试和收费模型评测不作为常规步骤。
-
-功能分支与 PR 提交，普通 Merge；不直接推 main、不强推、不要求另一位成员批准。CI `backend-check` 仍按仓库规则执行。组员交付提供页面对照、实际截图、检查结果及未验证项，不能以假数据或占位页面宣称完成。
-
-汇报使用本地后端与课设数据库；模型问答若需展示，按 [知识配置](backend/docs/knowledge-ai.md)准备模型和索引。
-
-## 文档索引
-
-- [立项参考 PPT](docs/参考PPT.pptx)：团队立项与课程汇报的功能目标
-- [当前目标与需求分析](docs/current-goals.md)、[当前四个模块任务](#当前模块任务)
-- [开发方案与历史基线](docs/development-plan.md)、[旧 Web 迁移任务](docs/tasks/web-migration/README.md)（保留历史，冲突处以当前目标为准）
-- [参考图索引](docs/reference/my-huawei/README.md)、[项目规则](AGENTS.md)
-- [后端快速开始](backend/README.md)、[本地配置](backend/docs/local-development.md)、[知识配置](backend/docs/knowledge-ai.md)
-- [原生鉴权](backend/docs/native-client-api.md)、[维修接口](backend/docs/native-repairs-api.md)、[活动接口](backend/docs/native-activities-api.md)、[知识浏览接口](backend/docs/knowledge-browse-api.md)、[设备、权益与检测接口](backend/docs/devices-benefits-api.md)
