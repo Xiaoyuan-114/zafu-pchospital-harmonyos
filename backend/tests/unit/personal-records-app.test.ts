@@ -163,6 +163,42 @@ test("工作摘要刷新失败清除旧数据；销毁后迟到响应不回填",
   assert.equal(page.dashboard, null);
 });
 
+test("工作摘要合并加载中的刷新，只显示补拉的结果", async () => {
+  const first = deferred<unknown>();
+  const latest = deferred<unknown>();
+  let calls = 0;
+  const page = component<{
+    dashboard: unknown;
+    loading: boolean;
+    load(): Promise<void>;
+    refresh(): void;
+  }>("WorkbenchSummary", "WorkbenchSummary", {
+    SessionStore: { readToken: async () => "token" },
+    ApiConfig: { getBaseUrl: () => "http://local" },
+    ApiClient: { get: () => (++calls === 1 ? first.promise : latest.promise) },
+  });
+  page.dashboard = { old: true };
+  const pending = page.load();
+  await new Promise((done) => setImmediate(done));
+  page.refresh();
+  page.refresh();
+  assert.equal(calls, 1);
+  assert.equal(page.dashboard, null);
+
+  first.resolve({ superseded: true });
+  await new Promise((done) => setImmediate(done));
+  assert.equal(calls, 2);
+  assert.equal(page.loading, true);
+  assert.equal(page.dashboard, null);
+
+  const updated = { current: true };
+  latest.resolve(updated);
+  await pending;
+  assert.equal(calls, 2);
+  assert.equal(page.dashboard, updated);
+  assert.equal(page.loading, false);
+});
+
 test("备案列表/工作摘要离开返回：旧 finally 不清新 loading，新请求完成后解锁", async () => {
   for (const name of ["RepairRecordsPage", "WorkbenchSummary"]) {
     const old = deferred<unknown>(),

@@ -49,6 +49,11 @@ export const ROUTE_SERVICE: string = 'service';
  */
 export interface RepairOrderFocusParam {
   orderId: string;
+  /**
+   * 从设备详情页「报修这台设备」进来时带上的设备 ID（Issue #102）。
+   * 普通入口不传：`orderId` 空串 + 无 `deviceId` 即「直接打开报修表单之外的默认列表」。
+   */
+  deviceId?: string;
 }
 
 /**
@@ -83,6 +88,30 @@ export const ROUTE_CASE_LIBRARY: string = 'knowledge-case-library';
 export const ROUTE_CASE_DETAIL: string = 'knowledge-case-detail';
 
 /**
+ * 客户：我的设备（Issue #102）。
+ *
+ * 设备是客户自己填的绑定记录，与「我的报修」是两个列表：
+ * 报修单是一次故障申报，设备是一台机器的长期档案（含权益）。
+ * 详情页参数只需设备 ID，权益与最近报修都由后端按 ID 现取。
+ */
+export const ROUTE_MY_DEVICES: string = 'my-devices';
+export const ROUTE_DEVICE_DETAIL: string = 'device-detail';
+export interface DeviceFocusParam {
+  deviceId: string;
+}
+
+/**
+ * 客户：检测与帮助（Issue #102）。
+ *
+ * 症状问答是「按描述归类」，不是硬件检测。带 `deviceId` 进入时，
+ * 结果页可以直接跳到这台设备的权益或报修；不带也能单独问诊。
+ */
+export const ROUTE_DIAGNOSTIC: string = 'diagnostic';
+export interface DiagnosticFocusParam {
+  deviceId: string;
+}
+
+/**
  * 子页标题的唯一来源：HomePage 的 navDestination 统一用 NavDestination 包裹各页面，
  * 标题从这里取，保证所有子页的系统标题栏与返回按钮样式一致（Issue #41）。
  */
@@ -99,6 +128,11 @@ export function routeTitle(name: string): string {
   if (name === ROUTE_ACTIVITY_ADMIN) return '活动管理';
   if (name === ROUTE_ACTIVITY_EDIT) return '创建 / 编辑活动';
   if (name === ROUTE_ACTIVITY_REGISTRATION_ADMIN) return '活动报名管理';
+  if (name === 'forum-following') return '我的关注';
+  if (name === 'forum-circle') return '圈子';
+  if (name === 'forum-circle-admin') return '圈子管理';
+  if (name === 'community-checkin') return '每日打卡';
+  if (name === 'community-points') return '我的积分';
   if (name === ROUTE_FORUM_POST) return '帖子详情';
   if (name === ROUTE_FORUM_COMPOSE) return '发布帖子';
   if (name === ROUTE_MY_FORUM_POSTS) return '我的帖子';
@@ -150,6 +184,15 @@ export function routeTitle(name: string): string {
   }
   if (name === ROUTE_CASE_DETAIL) {
     return '案例详情';
+  }
+  if (name === ROUTE_MY_DEVICES) {
+    return '我的设备';
+  }
+  if (name === ROUTE_DEVICE_DETAIL) {
+    return '设备与权益';
+  }
+  if (name === ROUTE_DIAGNOSTIC) {
+    return '检测与帮助';
   }
   return name;
 }
